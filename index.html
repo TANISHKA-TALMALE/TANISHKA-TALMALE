@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Box Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "left"
+        "right"
+        "footer";
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    header {
+      grid-area: header;
+      background: #120663;
+      color: hsl(229, 6%, 63%);
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      grid-area: nav;
+      background: #888;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    nav ul li {
+      background: #aaa;
+      padding: 10px;
+      color: white;
+    }
+
+    .left-sidebar {
+      grid-area: left;
+      background: hwb(333 8% 37%);
+      color: rgb(96, 88, 88);
+      padding: 15px;
+    }
+
+    main {
+      grid-area: main;
+      background: #ccc;
+      padding: 15px;
+    }
+
+    .right-sidebar {
+      grid-area: right;
+      background: hwb(330 14% 36%);
+      color: hsl(300, 3%, 6%);
+      padding: 15px;
+    }
+
+    footer {
+      grid-area: footer;
+      background: hsl(99, 86%, 69%);
+      color:
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* Tablet layout (768px and up) */
+    @media (min-width: 768px) {
+      .container {
+        grid-template-areas:
+          "header header header"
+          "left nav right"
+          "left main right"
+          "footer footer footer";
+        grid-template-columns: 200px 1fr 200px;
+      }
+
+      nav ul {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      nav ul li {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    /* Laptop/Desktop layout (1024px and up) */
+    @media (min-width: 1024px) {
+      .container {
+        grid-template-areas:
+          "header header header"
+          "left nav right"
+          "left main right"
+          "footer footer footer";
+        grid-template-columns: 200px 1fr 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>I'm Header</header>
+
+    <nav>
+      <ul>
+        <li>Home</li>
+        <li>Products</li>
+        <li>Contacts</li>
+      </ul>
+    </nav>
+
+    <div class="left-sidebar">I'm Left sidebar</div>
+
+    <main>Lorem ipsum dolor sit amet, antiopam dignissim mei at, per ferri dolorum an...</main>
+
+    <div class="right-sidebar">I'm Right sidebar</div>
+
+    <footer>I'm Footer</footer>
+  </div>
+</body>
+</html>
